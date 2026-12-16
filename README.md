@@ -86,6 +86,18 @@ npm run lint        # ESLint (react + react-hooks), zero warnings tolerated
 
 ---
 
+## 🌐 Go Live (public link)
+
+Deploy StaffSync so **anyone** can open it via a shareable URL (and search engines can find it):
+
+```bash
+# 1. Push to GitHub, 2. Connect to Render, 3. Attach MongoDB Atlas
+```
+
+Step-by-step: **[DEPLOY.md](DEPLOY.md)** — includes Atlas setup, Render blueprint (`render.yaml` included), demo-data seeding, SEO notes and troubleshooting.
+
+---
+
 ## 📸 Screenshots
 
 | Login | Admin Dashboard |
