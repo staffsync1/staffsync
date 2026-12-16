@@ -1,0 +1,22 @@
+# Render Blueprint — auto-detected when the repo is connected to Render.
+# Dashboard: https://dashboard.render.com → New → Blueprint → select this repo
+services:
+  - type: web
+    name: staffsync
+    runtime: node
+    plan: free
+    # Build the React app, then install API dependencies
+    buildCommand: cd client && npm install && npm run build && cd ../server && npm install
+    startCommand: cd server && npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Set manually in the dashboard: MongoDB Atlas connection string
+      - key: MONGO_URI
+        sync: false
+      # Set manually in the dashboard: your public app URL (used for CORS)
+      - key: CLIENT_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
