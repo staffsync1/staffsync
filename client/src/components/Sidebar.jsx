@@ -1,9 +1,9 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import {
   LayoutDashboard, Users, Building2, CalendarCheck, Plane,
   Wallet, Clock, TrendingUp, BookUser, Bell, Megaphone,
-  BarChart3, ShieldCheck, User
+  BarChart3, ShieldCheck, User, ChevronDown
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
@@ -32,8 +32,26 @@ const NAV_ITEMS = [
   { name: 'User Management', path: '/admin/users', icon: ShieldCheck, roles: ['admin'] },
 ];
 
+const SectionHeader = ({ label, collapsed, onToggle }) => (
+  <button
+    type="button"
+    onClick={onToggle}
+    aria-expanded={!collapsed}
+    className="flex w-full items-center justify-between px-3 py-1 text-xs font-bold uppercase tracking-widest text-slate-500 transition-colors hover:text-clay"
+  >
+    {label}
+    <ChevronDown
+      size={14}
+      className={`transition-transform duration-200 ${collapsed ? '-rotate-90' : ''}`}
+    />
+  </button>
+);
+
 const Sidebar = ({ isOpen }) => {
   const { user } = useAuth();
+  const [collapsed, setCollapsed] = useState({ overview: false, management: false });
+  const toggleSection = (key) =>
+    setCollapsed((prev) => ({ ...prev, [key]: !prev[key] }));
 
   const links = NAV_ITEMS.filter((item) => item.roles.includes(user?.role));
 
@@ -69,22 +87,30 @@ const Sidebar = ({ isOpen }) => {
     >
       <div className="p-5 flex flex-col gap-6">
         <div>
-          <span className="text-xs font-bold text-slate-500 uppercase tracking-widest px-3 block mb-3">
-            Overview
-          </span>
-          <nav className="space-y-1">
-            {personalLinks.map(renderLink)}
-          </nav>
+          <SectionHeader
+            label="Overview"
+            collapsed={collapsed.overview}
+            onToggle={() => toggleSection('overview')}
+          />
+          {!collapsed.overview && (
+            <nav className="mt-3 space-y-1">
+              {personalLinks.map(renderLink)}
+            </nav>
+          )}
         </div>
 
         {managementLinks.length > 0 && (
           <div>
-            <span className="text-xs font-bold text-slate-500 uppercase tracking-widest px-3 block mb-3">
-              Management
-            </span>
-            <nav className="space-y-1">
-              {managementLinks.map(renderLink)}
-            </nav>
+            <SectionHeader
+              label="Management"
+              collapsed={collapsed.management}
+              onToggle={() => toggleSection('management')}
+            />
+            {!collapsed.management && (
+              <nav className="mt-3 space-y-1">
+                {managementLinks.map(renderLink)}
+              </nav>
+            )}
           </div>
         )}
 

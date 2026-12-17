@@ -36,12 +36,14 @@ const StatTile = ({ label, value, sub, tone = 'default' }) => {
 const QuickAction = ({ to, label, icon: Icon }) => (
   <Link
     to={to}
-    className="glass rounded-xl p-4 flex items-center gap-3 hover:border-indigo-500/40 transition-all group"
+    className="group glass rounded-xl px-3 py-4 flex flex-col items-center gap-2.5 text-center transition-all duration-200 hover:border-clay/40 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-28px_rgba(37,39,34,0.6)]"
   >
-    <div className="h-9 w-9 rounded-lg bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400 group-hover:bg-indigo-500/20 transition-colors">
-      <Icon size={17} />
-    </div>
-    <span className="text-sm font-semibold text-slate-300 group:text-slate-100">{label}</span>
+    <span className="grid h-11 w-11 place-items-center rounded-xl bg-clay-wash text-clay transition-colors duration-200 group-hover:bg-clay group-hover:text-paper">
+      <Icon size={19} strokeWidth={1.9} />
+    </span>
+    <span className="text-[13px] font-semibold leading-tight text-slate-400 transition-colors duration-200 group-hover:text-slate-100">
+      {label}
+    </span>
   </Link>
 );
 
@@ -254,7 +256,7 @@ const Dashboard = () => {
 
         {/* ============ QUICK ACTIONS ============ */}
         <div>
-          <p className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-3">Quick Actions</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-clay mb-3">Quick Actions</p>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
             <QuickAction to="/attendance" label="Attendance" icon={CalendarCheck} />
             <QuickAction to="/leave" label="Apply Leave" icon={Plane} />
@@ -269,7 +271,7 @@ const Dashboard = () => {
         {announcements.length > 0 && (
           <div>
             <div className="flex items-center justify-between mb-3">
-              <p className="text-xs font-bold text-slate-500 uppercase tracking-widest">Latest Announcements</p>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-clay">Latest Announcements</p>
               <Link to="/announcements" className="text-xs text-indigo-400 hover:text-indigo-300 font-medium">View all →</Link>
             </div>
             <div className="grid md:grid-cols-3 gap-4">
