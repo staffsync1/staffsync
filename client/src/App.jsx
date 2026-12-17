@@ -1,10 +1,12 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
+import ScrollToTop from './components/ScrollToTop';
 import ProtectedRoute from './components/ProtectedRoute';
 import RoleRoute from './components/RoleRoute';
 
 // Public
+import Landing from './pages/Landing';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import NotFound from './pages/NotFound';
@@ -42,6 +44,7 @@ const HR_ROLES = ['admin', 'hr'];
 function App() {
   return (
     <Router>
+      <ScrollToTop />
       <AuthProvider>
         <Routes>
           {/* Public Authentication Routes */}
@@ -140,8 +143,8 @@ function App() {
             element={<RoleRoute roles={['admin']}><AdminUsers /></RoleRoute>}
           />
 
-          {/* Default Redirects */}
-          <Route path="/" element={<Navigate to="/dashboard" replace />} />
+          {/* Public homepage */}
+          <Route path="/" element={<Landing />} />
 
           {/* 404 Route */}
           <Route path="*" element={<NotFound />} />
