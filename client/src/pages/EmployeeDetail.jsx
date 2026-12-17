@@ -118,7 +118,7 @@ const EmployeeDetail = () => {
               )}
             </div>
             <div>
-              <h1 className="text-2xl md:text-3xl font-extrabold text-slate-100 tracking-tight">{employee.user?.name}</h1>
+              <h1 className="font-display text-[1.7rem] md:text-[2.2rem] font-normal text-slate-100 tracking-tight">{employee.user?.name}</h1>
               <div className="flex items-center gap-2 mt-1">
                 <span className="text-sm text-slate-400">{employee.designation || 'No designation'}</span>
                 <Badge variant={statusVariant[employee.employmentStatus]}>{employee.employmentStatus}</Badge>

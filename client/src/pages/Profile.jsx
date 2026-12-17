@@ -92,7 +92,7 @@ const Profile = () => {
     <DashboardLayout>
       <div className="space-y-6 max-w-3xl mx-auto">
         <div>
-          <h1 className="text-3xl font-extrabold text-slate-100 tracking-tight">My Account</h1>
+          <h1 className="font-display text-[2rem] font-normal text-slate-100 tracking-tight">My Account</h1>
           <p className="text-sm text-slate-400 mt-1">Manage your personal profile and security.</p>
         </div>
 

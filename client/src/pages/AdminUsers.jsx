@@ -82,7 +82,7 @@ const AdminUsers = () => {
     <DashboardLayout>
       <div className="space-y-6">
         <div>
-          <h1 className="text-3xl font-extrabold text-slate-100 tracking-tight">User Management</h1>
+          <h1 className="font-display text-[2rem] font-normal text-slate-100 tracking-tight">User Management</h1>
           <p className="text-sm text-slate-400 mt-1">{pagination.total} user account(s) — control roles and access.</p>
         </div>
 

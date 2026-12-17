@@ -9,7 +9,7 @@ const NotFound = () => {
       <div className="p-4 bg-slate-900/50 rounded-full text-indigo-500 mb-6 ring-8 ring-slate-900/20 border border-slate-800">
         <AlertCircle size={48} />
       </div>
-      <h1 className="text-4xl font-extrabold text-slate-100 tracking-tight mb-2">
+      <h1 className="font-display text-[2.6rem] font-normal text-slate-100 tracking-tight mb-2">
         Page Not Found
       </h1>
       <p className="text-slate-400 text-sm max-w-sm mb-8 leading-relaxed">

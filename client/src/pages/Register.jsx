@@ -61,7 +61,7 @@ const Register = () => {
     <div className="min-h-screen flex items-center justify-center bg-slate-950 p-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-extrabold tracking-tight bg-gradient-to-r from-indigo-400 to-violet-400 bg-clip-text text-transparent">
+          <h1 className="font-display text-4xl font-normal tracking-tight text-slate-100">
             Create Account
           </h1>
           <p className="text-sm text-slate-400 mt-2">

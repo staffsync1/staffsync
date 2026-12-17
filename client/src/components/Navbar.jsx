@@ -83,7 +83,7 @@ const Navbar = ({ onToggleSidebar }) => {
             <Menu size={20} />
           </button>
         )}
-        <Link to="/" className="text-xl font-extrabold bg-gradient-to-r from-indigo-400 to-violet-400 bg-clip-text text-transparent tracking-tight">
+        <Link to="/" className="font-display text-[22px] font-normal tracking-tight text-slate-100">
           StaffSync
         </Link>
       </div>
@@ -107,7 +107,7 @@ const Navbar = ({ onToggleSidebar }) => {
               </button>
 
               {open && (
-                <div className="absolute right-0 mt-2 w-80 max-w-[90vw] glass rounded-xl shadow-2xl shadow-black/40 overflow-hidden">
+                <div className="absolute right-0 mt-2 w-80 max-w-[90vw] glass rounded-xl shadow-2xl shadow-black/10 overflow-hidden">
                   <div className="flex items-center justify-between px-4 py-3 border-b border-slate-800">
                     <span className="text-sm font-bold text-slate-200">Notifications</span>
                     {unread > 0 && (

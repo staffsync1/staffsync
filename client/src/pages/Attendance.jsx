@@ -77,7 +77,7 @@ const Attendance = () => {
     <DashboardLayout>
       <div className="space-y-6">
         <div>
-          <h1 className="text-3xl font-extrabold text-slate-100 tracking-tight">My Attendance</h1>
+          <h1 className="font-display text-[2rem] font-normal text-slate-100 tracking-tight">My Attendance</h1>
           <p className="text-sm text-slate-400 mt-1">Track your daily check-in and check-out times.</p>
         </div>
 

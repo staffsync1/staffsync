@@ -63,7 +63,7 @@ const Employees = () => {
       <div className="space-y-6">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-extrabold text-slate-100 tracking-tight">Employees</h1>
+            <h1 className="font-display text-[2rem] font-normal text-slate-100 tracking-tight">Employees</h1>
             <p className="text-sm text-slate-400 mt-1">
               {pagination.total} employee record(s) in the system.
             </p>

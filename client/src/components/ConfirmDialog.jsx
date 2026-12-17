@@ -15,7 +15,7 @@ const ConfirmDialog = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/60 backdrop-blur-sm animate-fade-in">
       <div className="w-full max-w-md glass rounded-xl overflow-hidden shadow-2xl border border-slate-800 p-6">
         <div className="flex items-center space-x-3 mb-4">
           <div className={`p-2 rounded-lg bg-red-500/10 text-red-500`}>

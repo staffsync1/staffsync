@@ -35,7 +35,7 @@ const Modal = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/60 backdrop-blur-sm">
       <div
         className={`w-full ${sizeClasses[size]} glass rounded-xl overflow-hidden shadow-2xl border border-slate-800 flex flex-col max-h-[90vh]`}
       >

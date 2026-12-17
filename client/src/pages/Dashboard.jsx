@@ -27,7 +27,7 @@ const StatTile = ({ label, value, sub, tone = 'default' }) => {
   return (
     <div className="glass rounded-xl p-5">
       <p className="text-xs font-bold text-slate-500 uppercase tracking-widest">{label}</p>
-      <p className={`text-3xl font-extrabold mt-1.5 ${tones[tone]}`}>{value}</p>
+      <p className={`font-display text-[34px] leading-none font-normal mt-2 ${tones[tone]}`}>{value}</p>
       {sub && <p className="text-xs text-slate-500 mt-1">{sub}</p>}
     </div>
   );
@@ -109,7 +109,7 @@ const Dashboard = () => {
         {/* Welcome header */}
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-extrabold text-slate-100 tracking-tight">
+            <h1 className="font-display text-4xl font-normal text-slate-100 tracking-tight">
               Hello, {user?.name} 👋
             </h1>
             <p className="text-sm text-slate-400 mt-1">

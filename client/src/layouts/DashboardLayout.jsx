@@ -22,7 +22,7 @@ const DashboardLayout = ({ children }) => {
         {sidebarOpen && (
           <div
             onClick={toggleSidebar}
-            className="fixed inset-0 bg-slate-950/40 backdrop-blur-xs z-20 md:hidden"
+            className="fixed inset-0 bg-ink/40 backdrop-blur-xs z-20 md:hidden"
           ></div>
         )}
 
