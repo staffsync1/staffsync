@@ -6,7 +6,9 @@ services:
     runtime: node
     plan: free
     # Build the React app, then install API dependencies
-    buildCommand: cd client && npm install && npm run build && cd ../server && npm install
+    # NODE_ENV=production is set for this service, which makes npm omit devDependencies.
+    # vite/tailwindcss live in devDependencies, so we must explicitly include them to build.
+    buildCommand: cd client && npm install --include=dev && npm run build && cd ../server && npm install
     startCommand: cd server && npm start
     healthCheckPath: /api/health
     envVars:
@@ -20,3 +22,8 @@ services:
         sync: false
       - key: JWT_SECRET
         generateValue: true
+      # The server ships mongodb-memory-server as a dev-only fallback DB. Never
+      # used in production (db.js fails fast instead), so skip its 100MB binary
+      # download during the build.
+      - key: MONGOMS_DISABLE_POSTINSTALL
+        value: "1"

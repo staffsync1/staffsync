@@ -16,7 +16,21 @@ let memoryServer = null;
  *   server share the same database and data survives restarts.
  */
 const connectDB = async () => {
+  // In production a real database is mandatory. Fail immediately with an
+  // actionable message when the env var is missing, instead of silently
+  // falling back to localhost (which dies a few seconds later).
+  if (process.env.NODE_ENV === 'production' && !process.env.MONGO_URI) {
+    console.error('FATAL: MONGO_URI is not set.');
+    console.error(
+      'Add it in your hosting dashboard (Render → staffsync → Environment → MONGO_URI) ' +
+        'with your MongoDB Atlas connection string, then redeploy.'
+    );
+    process.exit(1);
+  }
+
   const uri = process.env.MONGO_URI || 'mongodb://localhost:27017/staffsync';
+  // Never print credentials into build/runtime logs.
+  const safeUri = uri.replace(/\/\/([^:]+):[^@]+@/, '//$1:***@');
 
   // 1. Try the configured URI first with a short timeout
   try {
@@ -24,7 +38,7 @@ const connectDB = async () => {
     console.log(`MongoDB Connected: ${mongoose.connection.host}`);
     return;
   } catch (error) {
-    console.warn(`Could not connect to ${uri} (${error.message})`);
+    console.warn(`Could not connect to ${safeUri} (${error.message})`);
   }
 
   // 2. A mongod may already be running from another process (e.g. seeder)
@@ -39,7 +53,7 @@ const connectDB = async () => {
   // In production (cloud hosting) there is no fallback database — fail fast
   // with a clear message instead of booting a throwaway in-memory MongoDB.
   if (process.env.NODE_ENV === 'production') {
-    console.error(`FATAL: Could not connect to MONGO_URI in production: ${uri}`);
+    console.error(`FATAL: Could not connect to MONGO_URI in production: ${safeUri}`);
     console.error('Set MONGO_URI to your MongoDB Atlas connection string in the hosting dashboard.');
     process.exit(1);
   }
