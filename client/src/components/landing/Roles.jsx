@@ -4,25 +4,25 @@ import { Check } from 'lucide-react';
 const ROLES = [
   {
     role: 'Admin',
-    img: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80',
+    img: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&crop=faces&w=600&h=450&q=80',
     alt: 'Administrator',
     perks: ['User management & roles', 'Full organization visibility', 'Reports across every module'],
   },
   {
     role: 'HR',
-    img: 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=600&q=80',
+    img: 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&crop=faces&w=600&h=450&q=80',
     alt: 'HR professional',
     perks: ['Employee lifecycle, end to end', 'Leave approvals & payroll runs', 'Company-wide announcements'],
   },
   {
     role: 'Manager',
-    img: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80',
+    img: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&crop=faces&w=600&h=450&q=80',
     alt: 'Team manager',
     perks: ['Your team’s attendance at a glance', 'Approve or reject leave', 'Write performance reviews'],
   },
   {
     role: 'Employee',
-    img: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=600&q=80',
+    img: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&crop=faces&w=600&h=450&q=80',
     alt: 'Team member',
     perks: ['Check in from anywhere', 'Apply leave in seconds', 'Payslips, reviews & notifications'],
   },
@@ -58,7 +58,7 @@ const Roles = () => (
               <img
                 src={r.img}
                 alt={r.alt}
-                className="h-full w-full object-cover grayscale transition-all duration-500 group-hover:scale-[1.04] group-hover:grayscale-0"
+                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                 loading="lazy"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-ink/50 to-transparent" />
