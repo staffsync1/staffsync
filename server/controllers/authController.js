@@ -23,6 +23,23 @@ export const registerUser = async (req, res, next) => {
     });
 
     if (user) {
+      // Create the Employee profile too. Check-in, leave requests, payslips and the
+      // directory all key off this record, so without it the account could log in
+      // but not actually use the app.
+      const existing = await Employee.find({}).select('employeeId').lean();
+      const maxSeq = existing.reduce((max, e) => {
+        const n = parseInt(String(e.employeeId).replace(/\D/g, ''), 10);
+        return Number.isNaN(n) ? max : Math.max(max, n);
+      }, 0);
+
+      await Employee.create({
+        user: user._id,
+        employeeId: `EMP-${String(maxSeq + 1).padStart(4, '0')}`,
+        designation: 'Team Member',
+        dateOfJoining: new Date(),
+        employmentStatus: 'active',
+      });
+
       res.status(201).json({
         success: true,
         message: 'Registered successfully',
